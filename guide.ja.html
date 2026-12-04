@@ -26,7 +26,7 @@
   <main id="top">
     <section id="start" class="panel">
       <h2><span>01</span> はじめに</h2>
-<ol><li>開く: <b>設定 &gt; 局 / コールサイン</b>。コールサイン (3 文字以上) を入力し、押す: <b>保存</b>.</li><li>同じにする: <b>モード</b> (送信側と受信側)。</li><li>受信側で開く: <b>メニュー &gt; RX モニター</b> 次に押す: <b>RX 開始</b>.</li><li>送信側で開く: <b>メニュー &gt; 作成</b>。入力: <b>To</b> (コールサインか ALL)。本文を書いて押す: <b>送信</b>.</li></ol><p class="note">1 台でテストする場合: <b>RX へループバック</b> を作成画面で有効にします。</p><div class="actions"><a class="btn alt" href="downloads/BEACON_Manual_v1.5_JA.pdf">詳しいマニュアル (PDF)</a></div>
+<ol><li>開く: <b>設定 &gt; 局 / コールサイン</b>。コールサイン (3 文字以上) を入力し、押す: <b>保存</b>読み込みます。</li><li>同じにする: <b>モード</b> (送信側と受信側)。</li><li>受信側で開く: <b>メニュー &gt; RX モニター</b> 次に押す: <b>RX 開始</b>読み込みます。</li><li>送信側で開く: <b>メニュー &gt; 作成</b>。入力: <b>To</b> (コールサインか ALL)。本文を書いて押す: <b>送信</b>読み込みます。</li></ol><p class="note">1 台でテストする場合: <b>RX へループバック</b> を作成画面で有効にします。</p><div class="actions"><a class="btn alt" href="downloads/BEACON_Manual_v1.5_JA.pdf">詳しいマニュアル (PDF)</a></div>
     </section>
 
     <section id="radio" class="panel">
@@ -41,17 +41,19 @@
 
     <section id="files" class="panel">
       <h2><span>04</span> ファイルとラジオグラム</h2>
-<ol><li>受信側: モードを合わせて押す: <b>RX 開始</b>.</li><li>送信側: <b>メニュー &gt; ファイル</b>。ファイル、宛先、モード、ブロック、FEC パリティを選びます。</li><li>ACK を受けるため送信側も RX を有効にします。</li><li>押す: <b>ファイル送信</b>.</li></ol><p>宛先 <b>ALL</b> = ACK なしの同報。定型メッセージは <b>メニュー &gt; ARQ ラジオグラム</b>を使います。受信側で PDF が自動作成されます。CW モードはファイル転送に使えません。</p>
+<ol><li>受信側: モードを合わせて押す: <b>RX 開始</b>読み込みます。</li><li>送信側: <b>メニュー &gt; ファイル</b>。ファイル、宛先、モード、ブロック、FEC パリティを選びます。</li><li>ACK を受けるため送信側も RX を有効にします。</li><li>押す: <b>ファイル送信</b>読み込みます。</li></ol><p>宛先 <b>ALL</b> = ACK なしの同報。定型メッセージは <b>メニュー &gt; ARQ ラジオグラム</b>を使います。受信側で PDF が自動作成されます。CW モードはファイル転送に使えません。</p>
     </section>
 
     <section id="dted" class="panel">
       <h2><span>05</span> DTED と等高線解析</h2>
-<p>サンプルデータ: <a href="https://github.com/airsoftnorge/DTED0-World/archive/refs/heads/main.zip">DTED0-World</a> (zip のまま使います)。</p><ol><li>開く: <b>メニュー &gt; 等高線解析</b>。押す: <b>DTED データを選択...</b></li><li>地点 A、次に地点 B をクリックまたはタップします。</li><li>開く: <b>アンテナ高とデータ</b>。地面の標高にアンテナの高さを足した値 (海抜 m) を入力します。</li><li>押す: <b>表示</b>.</li></ol><p class="warn">高さを DTED のままにするとアンテナは地表にあるとみなされ、ほぼ常に遮られた判定になります。</p>
+<p>サンプルデータ: <a href="https://github.com/airsoftnorge/DTED0-World/archive/refs/heads/main.zip">DTED0-World</a> (zip のまま使います)。</p><ol><li>開く: <b>メニュー &gt; 等高線解析</b>。押す: <b>そのまま</b></li><li>地点 A、次に地点 B をクリックまたはタップします。</li><li>開く: <b>アンテナ高とデータ</b>。地面の標高にアンテナの高さを足した値 (海抜 m) を入力します。</li><li>押す: <b>表示</b>読み込みます。</li></ol><p class="warn">高さを DTED のままにするとアンテナは地表にあるとみなされ、ほぼ常に遮られた判定になります。</p>
+<h3>DTED データのダウンロード</h3><p>サンプル DTED データ <b>DTED0-World-main.zip</b> (228 MB): <a href="https://drive.google.com/file/d/1DoDDA-zudFNvlIanmTukprNFgg8sliX7/view?usp=sharing" target="_blank" rel="noopener">Google Drive からダウンロード</a></p><p>ダウンロードした zip は展開せず、 <b>DTED データを選択...</b>で <b>そのまま</b>読み込みます。</p>
     </section>
 
     <section id="route" class="panel">
       <h2><span>06</span> オフラインルート</h2>
-<ol><li>開く: <b>メニュー &gt; オフラインルート</b>.</li><li>押す: <b>SHP / GeoJSON レイヤーを追加...</b> (Android では .shp・.dbf・.prj を同時に選択)。</li><li>地点 A、B、経由地をクリックします。</li><li>選ぶ: <b>車両</b> または <b>自由</b>。押す: <b>ENGAGE</b>.</li><li>押す: <b>Export GPX</b> (必要な場合)。</li></ol>
+<ol><li>開く: <b>メニュー &gt; オフラインルート</b>読み込みます。</li><li>押す: <b>SHP / GeoJSON レイヤーを追加...</b> (Android では .shp・.dbf・.prj を同時に選択)。</li><li>地点 A、B、経由地をクリックします。</li><li>選ぶ: <b>車両</b> または <b>自由</b>。押す: <b>ENGAGE</b>読み込みます。</li><li>押す: <b>Export GPX</b> (必要な場合)。</li></ol>
+<h3>インドネシア道路データのダウンロード</h3><p>インドネシアの道路データ <b>gis_osm_roads_free_1.shp</b> (659 MB): <a href="https://drive.google.com/file/d/1yZAf_7jXwnTPKO4FuUHTBUGZDBIOxPLd/view?usp=sharing" target="_blank" rel="noopener">Google Drive からダウンロード</a></p><p>ダウンロードして <b>SHP / GeoJSON レイヤーを追加...</b>でこの .shp ファイルを選びます。空き容量を確保してください。Android ではアプリの保存領域にもう一度コピーされます。.dbf ファイルがないため、道路名、道路種別、一方通行の情報は使えません。道路データ © OpenStreetMap contributors (ODbL)。</p>
     </section>
 
     <section id="trouble" class="panel">
