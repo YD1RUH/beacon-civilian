@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEACON // Komunikasi darurat lewat audio, tanpa internet</title>
+  <meta name="description" content="Kirim teks, posisi, foto, dan berkas lewat nada audio melalui radio. Android, Windows, dan Linux.">
+  <meta name="theme-color" content="#120a02">
+  <meta property="og:title" content="BEACON // Komunikasi darurat lewat audio, tanpa internet">
+  <meta property="og:description" content="Kirim teks, posisi, foto, dan berkas lewat nada audio melalui radio. Android, Windows, dan Linux.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23120a02'/><path d='M16 13 9 28M16 13l7 15M12 22h8' fill='none' stroke='%23ffa62b' stroke-width='2'/><path d='M9 6a10 10 0 0 0 0 13M23 6a10 10 0 0 1 0 13' fill='none' stroke='%23ffa62b' stroke-width='2'/><circle cx='16' cy='12' r='3' fill='%23fff08a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="crt" aria-hidden="true"></div>
+  <header class="hud">
+    <a class="brand" href="#top">▲ BEACON</a>
+    <nav><a href="#trailer">Trailer</a><a href="#about">Briefing</a><a href="#features">Fitur</a><a href="#elevation">Elevasi</a><a href="#routing">Rute</a><a href="#screens">Screens</a><a href="#download">Download</a><a href="guide.html">Panduan</a><a href="#install">Instalasi</a><a href="#licence">Lisensi</a></nav>
+    <div class="audio">
+      <button type="button" id="music" aria-pressed="true" title="8-bit theme music">♫ ON</button>
+      <input type="range" id="music-vol" min="0" max="100" value="50" aria-label="Music volume">
+    </div>
+    <div class="langs"><a href="index.html" lang="id" aria-current="true">ID</a><a href="index.en.html" lang="en">EN</a><a href="index.ja.html" lang="ja">日本語</a></div>
+    <div class="clock"><span id="utc">--:--:--</span> UTC</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="tag blink">■ SAAT JARINGAN MATI, MANUSIA TETAP JARINGAN</p>
+      <h1 class="glitch" data-text="BEACON">BEACON</h1>
+      <p class="sub">BASIC EMERGENCY ACOUSTIC COMMUNICATION &amp; OFFLINE NAVIGATION</p>
+      <p class="typed"><span id="typed">N0CALL &gt; ALL: Posko aman, menunggu instruksi.</span><span class="cursor">█</span></p>
+      <div class="actions"><a class="btn" href="#download">Download 1.0</a><a class="btn alt" href="#features">Lihat fitur</a><a class="btn alt" href="guide.html">Panduan</a></div>
+      <p class="scrollhint">▼ CIVILIAN EDITION · ANDROID · WINDOWS · LINUX ▼</p>
+    </section>
+
+    <section id="trailer" class="panel">
+      <h2><span>▶</span> Trailer</h2>
+      <video controls playsinline preload="none" poster="media/promo-poster.jpg" width="1604" height="720"><source src="media/promo.mp4" type="video/mp4"><a href="media/promo.mp4">Download trailer</a></video>
+    </section>
+
+    <section id="about" class="panel">
+      <h2><span>01</span> Mission Briefing</h2>
+      <p>BEACON mengubah pesan teks, berkas, foto, dan posisi menjadi nada audio. Audio itu dipancarkan lewat transceiver radio (HF, VHF, UHF) atau dipindahkan lewat speaker dan mikrofon pada jarak dekat. Pengiriman pesan tidak memerlukan internet atau sinyal seluler.</p>
+      <dl class="dossier">
+        <div><dt>Platform</dt><dd>Android 8.1+ · Windows · Linux (x86-64)</dd></div>
+        <div><dt>Mode modulasi</dt><dd>47 mode: MFSK, CW, AFSK, PSK, THOR, DL, Rattlegram</dd></div>
+        <div><dt>Bahasa</dt><dd>Indonesia · English · 日本語</dd></div>
+        <div><dt>Edisi</dt><dd>Civilian: untuk warga dan relawan</dd></div>
+      </dl>
+      <p class="warn">Semua pesan terkirim terbuka dan dapat dibaca siapa pun yang menerima sinyalnya. Data di perangkat dapat dibaca siapa pun yang dapat membuka perangkat. Jangan kirim data sensitif.</p>
+    </section>
+
+    <section id="features" class="panel xl">
+      <h2><span>02</span> Arsenal // Fitur</h2>
+      <div class="cards"><article><h3>Pesan &amp; chat</h3><p>Compose, Inbox, dan percakapan per stasiun atau ke semua.</p></article><article><h3>47 mode</h3><p>Termasuk mode HF laju rendah dan mode bergaya fldigi / AndFlmsg.</p></article><article><h3>Kontrol radio</h3><p>CAT dengan model bawaan dan Hamlib. PTT lewat CAT, RTS, DTR, atau VOX.</p></article><article><h3>Transfer berkas</h3><p>Berkas sampai 256 KB dengan FEC Reed-Solomon dan ACK selektif.</p></article><article><h3>ARQ Radiogram</h3><p>Pesan formal dengan laporan PDF otomatis di penerima.</p></article><article><h3>Foto</h3><p>Rattlegram (JPEG kecil) dan SSTV: Robot36, Scottie, PD.</p></article><article><h3>Posisi &amp; peta</h3><p>Beacon posisi, radar arah, peta, dan AR Tracking (Android).</p></article><article><h3>Analisis kontur</h3><p>Heatmap, relief, kontur, terrain 3D, dan jalur pandang dari data DTED.</p></article><article><h3>Rute offline</h3><p>Rute di atas layer SHP / GeoJSON dengan ekspor GPX.</p></article><article><h3>Waterfall</h3><p>Spektrum 0 sampai 4 kHz di Monitor RX.</p></article><article><h3>Uji tanpa radio</h3><p>Loopback ke RX, atau dua perangkat berdekatan.</p></article><article><h3>Emergency Zero</h3><p>Menghapus data aplikasi dengan satu tindakan. Permanen.</p></article></div>
+    </section>
+
+    <section id="elevation" class="panel xl">
+      <h2><span>▶</span> Elevation // Terrain &amp; Line of Sight</h2>
+      <video controls playsinline preload="none" poster="media/elevation-poster.jpg" width="1604" height="720"><source src="media/elevation.mp4" type="video/mp4"><a href="media/elevation.mp4">Download video elevasi</a></video>
+      <p>Periksa apakah bukit atau gunung menghalangi jalur VHF / UHF. Perhitungan berjalan tanpa internet dari data DTED.</p>
+      <p class="warn">Hasil adalah perkiraan. Bangunan, pepohonan, zona Fresnel, daya pancar, dan redaman tidak diperhitungkan. Data DTED tidak disertakan: lihat <a href="guide.html#dted">panduan</a>.</p>
+    </section>
+
+    <section id="routing" class="panel xl">
+      <h2><span>▶</span> Routing // Rute Offline</h2>
+      <video controls playsinline preload="none" poster="media/routing-poster.jpg" width="1604" height="720"><source src="media/routing.mp4" type="video/mp4"><a href="media/routing.mp4">Download video rute</a></video>
+      <p>Muat layer jalan SHP atau GeoJSON, pilih sampai 26 titik, tekan <b>ENGAGE</b>, lalu ekspor ke GPX.</p>
+      <p class="warn">Larangan belok, penutupan jalan, banjir, dan kondisi lapangan tidak diketahui. Periksa rute sebelum dipakai.</p>
+    </section>
+
+    <section id="screens" class="panel xl">
+      <h2><span>03</span> Recon Archive // Screens</h2>
+      <div class="grid two"><figure><img loading="lazy" data-zoom src="img/monitor.jpg" width="1264" height="760" alt="Monitor RX, MFSK16"><figcaption>Monitor RX, MFSK16</figcaption></figure><figure><img loading="lazy" data-zoom src="img/waterfall.jpg" width="1264" height="760" alt="Eye diagram dan waterfall, AFSK1200"><figcaption>Eye diagram dan waterfall, AFSK1200</figcaption></figure><figure><img loading="lazy" data-zoom src="img/tx.jpg" width="1264" height="480" alt="Memancar, dengan ABORT TX"><figcaption>Memancar, dengan ABORT TX</figcaption></figure><figure><img loading="lazy" data-zoom src="img/radiogram.jpg" width="986" height="692" alt="Laporan PDF radiogram"><figcaption>Laporan PDF radiogram</figcaption></figure><figure><img loading="lazy" data-zoom src="img/los.jpg" width="1264" height="760" alt="Jalur pandang bebas"><figcaption>Jalur pandang bebas</figcaption></figure><figure><img loading="lazy" data-zoom src="img/blocked.jpg" width="1264" height="760" alt="Jalur tertutup"><figcaption>Jalur tertutup</figcaption></figure><figure><img loading="lazy" data-zoom src="img/heatmap.jpg" width="1264" height="760" alt="Heatmap, relief, dan kontur"><figcaption>Heatmap, relief, dan kontur</figcaption></figure><figure><img loading="lazy" data-zoom src="img/terrain3d.jpg" width="1264" height="760" alt="Terrain 3D"><figcaption>Terrain 3D</figcaption></figure></div><h3>Android</h3><div class="grid phones"><figure><img loading="lazy" data-zoom src="img/android-compose.jpg" width="540" height="1204" alt="Compose"><figcaption>Compose</figcaption></figure><figure><img loading="lazy" data-zoom src="img/android-rattlegram.jpg" width="540" height="1204" alt="Monitor Rattlegram"><figcaption>Monitor Rattlegram</figcaption></figure><figure><img loading="lazy" data-zoom src="img/android-position.jpg" width="540" height="1204" alt="Posisi dan radar"><figcaption>Posisi dan radar</figcaption></figure></div><p class="note">Data contoh. Tampilan Android dapat berbeda dari versi terbaru. Data peta © OpenStreetMap contributors.</p>
+    </section>
+
+    <section id="download" class="panel">
+      <h2><span>04</span> Supply Drop // Download 1.0</h2>
+      <div class="downloads"><article><h3>Android</h3><p>APK · arm64 · Android 8.1+ · 22.9 MB</p><a class="btn" href="downloads/BEACON-1.0-arm64.apk" download>Download APK</a></article><article><h3>Android universal</h3><p>APK · untuk perangkat non-arm64 · 62.6 MB</p><a class="btn" href="downloads/BEACON-1.0-universal.apk" download>Download APK</a></article><article><h3>Windows</h3><p>EXE portabel · 64-bit · 14.5 MB</p><a class="btn" href="downloads/BEACON-1.0-win64.exe" download>Download EXE</a></article><article><h3>Linux</h3><p>tar.gz · x86-64 · 3.0 MB</p><a class="btn" href="downloads/BEACON-1.0-linux.tar.gz" download>Download Linux</a></article></div><div class="actions"><a class="btn alt" href="downloads/BEACON_Manual_v1.5_ID.pdf">Buku panduan PDF (Indonesia)</a><a class="btn alt" href="downloads/BEACON_Manual_v1.5_EN.pdf">Manual PDF (English)</a><a class="btn alt" href="downloads/BEACON_Manual_v1.5_JA.pdf">マニュアル PDF (日本語)</a><a class="btn alt" href="downloads/SHA256SUMS.txt">Checksums</a></div><h3>SHA-256 checksums</h3><dl class="hashes"><div><dt>BEACON-1.0-arm64.apk</dt><dd>0eac7295ea7cb40e181cb973a5f85ce2baef634ca2295f7dca90c57ab22c3f22</dd></div><div><dt>BEACON-1.0-universal.apk</dt><dd>80336958e31b3892c091d9f8c85cec15016ca2d349d4aba987ab5b9c7fbf1f4e</dd></div><div><dt>BEACON-1.0-win64.exe</dt><dd>e56a875f9149dbedc034e38a150fdda9b328f3d9104577ad02ef07b4c75ba6fd</dd></div><div><dt>BEACON-1.0-linux.tar.gz</dt><dd>373c060b5214f11aec60f27e59c7c536a52d748e15c88b3d82118bf06277bea8</dd></div><div><dt>BEACON_Manual_v1.5_ID.pdf</dt><dd>b9d4df06b0d566f010340dbda3e042959dd7e4a1e3460a294d23093cc07a7921</dd></div><div><dt>BEACON_Manual_v1.5_EN.pdf</dt><dd>572af06b9f3d464b64dcf509a9ef46b5c78065bf4358d2b05ef4d1ea20eca5b4</dd></div><div><dt>BEACON_Manual_v1.5_JA.pdf</dt><dd>f9eb68b64e359f77786f7f8a566adf871b1ce9c1a3fc79713fe0b846da571810</dd></div></dl>
+    </section>
+
+    <section id="install" class="panel">
+      <h2><span>05</span> Field Manual // Instalasi</h2>
+      <div class="grid two"><div><h3>Android</h3><ol><li>Download APK ke perangkat.</li><li>Buka berkasnya dan izinkan pemasangan dari sumber ini.</li><li>Izinkan akses mikrofon.</li><li>Isi callsign.</li></ol></div><div><h3>Windows</h3><ol><li>Simpan berkas EXE ke folder pilihan Anda.</li><li>Jalankan. Tidak ada proses instalasi.</li><li>Isi callsign.</li></ol><h3>Linux</h3><ol><li>Ekstrak: <b>tar xzf BEACON-1.0-linux.tar.gz</b></li><li>Jalankan: <b>./BEACON</b></li><li>Pasang zenity atau kdialog agar dialog berkas berfungsi.</li></ol></div></div>
+      <p class="note">APK ini bukan dari Google Play. Cocokkan SHA-256 sebelum memasang.</p>
+      <p class="warn">Memancar di frekuensi radio memerlukan izin sesuai peraturan yang berlaku.</p>
+    </section>
+
+    <section id="licence" class="panel">
+      <h2><span>06</span> Lisensi &amp; Kredit</h2>
+      <p>Modem kompatibel fldigi / AndFlmsg merujuk perangkat lunak berlisensi GPLv3. Modul elevasi, terrain 3D, dan rute (dari APRSCPP) berlisensi GPL-2.0-or-later. BEACON juga memakai Dear ImGui, stb, Rattlegram, dan Hamlib. Data peta © OpenStreetMap contributors.</p>
+    </section>
+
+    <section id="comms" class="panel">
+      <h2><span>07</span> Comms Channels</h2>
+      <div class="actions"><a class="btn" href="https://github.com/YD1RUH" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://youtube.com/@yd1ruh" target="_blank" rel="noopener">YouTube</a><a class="btn alt" href="https://patreon.com/YD1RUH" target="_blank" rel="noopener">Dukung di Patreon</a></div>
+    </section>
+
+  </main>
+
+  <footer>73 DE YD1RUH · BEACON CIVILIAN EDITION 1.0 · END OF TRANSMISSION</footer>
+
+  <dialog id="lightbox"><img alt=""><form method="dialog"><button>✕ TUTUP</button></form></dialog>
+  <audio id="theme" src="media/theme.wav" loop preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>

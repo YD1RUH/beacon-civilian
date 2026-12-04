@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEACON // 音声で行う非常通信、インターネット不要</title>
+  <meta name="description" content="テキスト、位置、写真、ファイルを音声トーンで無線送信。Android・Windows・Linux 対応。">
+  <meta name="theme-color" content="#120a02">
+  <meta property="og:title" content="BEACON // 音声で行う非常通信、インターネット不要">
+  <meta property="og:description" content="テキスト、位置、写真、ファイルを音声トーンで無線送信。Android・Windows・Linux 対応。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23120a02'/><path d='M16 13 9 28M16 13l7 15M12 22h8' fill='none' stroke='%23ffa62b' stroke-width='2'/><path d='M9 6a10 10 0 0 0 0 13M23 6a10 10 0 0 1 0 13' fill='none' stroke='%23ffa62b' stroke-width='2'/><circle cx='16' cy='12' r='3' fill='%23fff08a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="crt" aria-hidden="true"></div>
+  <header class="hud">
+    <a class="brand" href="#top">▲ BEACON</a>
+    <nav><a href="#trailer">Trailer</a><a href="#about">概要</a><a href="#features">機能</a><a href="#elevation">標高</a><a href="#routing">ルート</a><a href="#screens">画面</a><a href="#download">ダウンロード</a><a href="guide.ja.html">ガイド</a><a href="#install">インストール</a><a href="#licence">ライセンス</a></nav>
+    <div class="audio">
+      <button type="button" id="music" aria-pressed="true" title="8-bit theme music">♫ ON</button>
+      <input type="range" id="music-vol" min="0" max="100" value="50" aria-label="Music volume">
+    </div>
+    <div class="langs"><a href="index.html" lang="id">ID</a><a href="index.en.html" lang="en">EN</a><a href="index.ja.html" lang="ja" aria-current="true">日本語</a></div>
+    <div class="clock"><span id="utc">--:--:--</span> UTC</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="tag blink">■ 回線が途絶えても、人がネットワークになる</p>
+      <h1 class="glitch" data-text="BEACON">BEACON</h1>
+      <p class="sub">BASIC EMERGENCY ACOUSTIC COMMUNICATION &amp; OFFLINE NAVIGATION</p>
+      <p class="typed"><span id="typed">N0CALL &gt; ALL: 本部は無事、指示を待っています。</span><span class="cursor">█</span></p>
+      <div class="actions"><a class="btn" href="#download">Download 1.0</a><a class="btn alt" href="#features">機能を見る</a><a class="btn alt" href="guide.ja.html">ガイド</a></div>
+      <p class="scrollhint">▼ CIVILIAN EDITION · ANDROID · WINDOWS · LINUX ▼</p>
+    </section>
+
+    <section id="trailer" class="panel">
+      <h2><span>▶</span> Trailer</h2>
+      <video controls playsinline preload="none" poster="media/promo-poster.jpg" width="1604" height="720"><source src="media/promo.mp4" type="video/mp4"><a href="media/promo.mp4">トレーラーをダウンロード</a></video>
+    </section>
+
+    <section id="about" class="panel">
+      <h2><span>01</span> ミッション概要</h2>
+      <p>BEACON はテキストメッセージ、ファイル、写真、位置を音声トーンに変換します。音声は無線機 (HF・VHF・UHF) で送信するか、近距離ではスピーカーとマイクで受け渡します。メッセージの送信にインターネットや携帯電波は不要です。</p>
+      <dl class="dossier">
+        <div><dt>Platform</dt><dd>Android 8.1+ · Windows · Linux (x86-64)</dd></div>
+        <div><dt>変調モード</dt><dd>47 モード: MFSK、CW、AFSK、PSK、THOR、DL、Rattlegram</dd></div>
+        <div><dt>言語</dt><dd>Indonesia · English · 日本語</dd></div>
+        <div><dt>エディション</dt><dd>Civilian: 住民とボランティア向け</dd></div>
+      </dl>
+      <p class="warn">すべてのメッセージはそのまま送信され、電波を受信した人は誰でも読めます。端末内のデータは、端末を開ける人なら誰でも読めます。機密情報は送らないでください。</p>
+    </section>
+
+    <section id="features" class="panel xl">
+      <h2><span>02</span> 装備 // 機能</h2>
+      <div class="cards"><article><h3>メッセージとチャット</h3><p>作成、受信箱、局ごとまたは全局との会話。</p></article><article><h3>47 モード</h3><p>低速 HF モードと fldigi / AndFlmsg 系モードを含みます。</p></article><article><h3>無線機制御</h3><p>内蔵機種と Hamlib による CAT。PTT は CAT・RTS・DTR・VOX。</p></article><article><h3>ファイル転送</h3><p>256 KB までのファイル。リード・ソロモン FEC と選択 ACK。</p></article><article><h3>ARQ ラジオグラム</h3><p>受信側で PDF レポートを自動作成する定型メッセージ。</p></article><article><h3>写真</h3><p>Rattlegram (小さい JPEG) と SSTV: Robot36、Scottie、PD。</p></article><article><h3>位置と地図</h3><p>位置ビーコン、方位レーダー、地図、AR Tracking (Android)。</p></article><article><h3>等高線解析</h3><p>DTED データによるヒートマップ、レリーフ、等高線、3D 地形、見通し判定。</p></article><article><h3>オフラインルート</h3><p>SHP / GeoJSON レイヤー上のルート計算と GPX 出力。</p></article><article><h3>ウォーターフォール</h3><p>RX モニターで 0～4 kHz のスペクトル。</p></article><article><h3>無線機なしのテスト</h3><p>RX へのループバック、または 2 台を近づけて。</p></article><article><h3>Emergency Zero</h3><p>アプリのデータを一操作で消去します。元に戻せません。</p></article></div>
+    </section>
+
+    <section id="elevation" class="panel xl">
+      <h2><span>▶</span> 標高 // 地形と見通し</h2>
+      <video controls playsinline preload="none" poster="media/elevation-poster.jpg" width="1604" height="720"><source src="media/elevation.mp4" type="video/mp4"><a href="media/elevation.mp4">標高の動画をダウンロード</a></video>
+      <p>丘や山が VHF / UHF の経路を遮るかを確認します。DTED データからインターネットなしで計算します。</p>
+      <p class="warn">結果は推定です。建物、樹木、フレネルゾーン、送信出力、減衰は考慮されません。DTED データは同梱されていません: 詳しくは <a href="guide.ja.html#dted">ガイド</a>.</p>
+    </section>
+
+    <section id="routing" class="panel xl">
+      <h2><span>▶</span> ルート // オフラインルート</h2>
+      <video controls playsinline preload="none" poster="media/routing-poster.jpg" width="1604" height="720"><source src="media/routing.mp4" type="video/mp4"><a href="media/routing.mp4">ルートの動画をダウンロード</a></video>
+      <p>SHP または GeoJSON の道路レイヤーを読み込み、最大 26 地点を選んで <b>ENGAGE</b> を押し、GPX に出力します。</p>
+      <p class="warn">右左折規制、通行止め、浸水、現地の状況は反映されません。使う前にルートを確認してください。</p>
+    </section>
+
+    <section id="screens" class="panel xl">
+      <h2><span>03</span> 記録 // 画面</h2>
+      <div class="grid two"><figure><img loading="lazy" data-zoom src="img/ja/monitor.jpg" width="1264" height="760" alt="Monitor RX, MFSK16"><figcaption>Monitor RX, MFSK16</figcaption></figure><figure><img loading="lazy" data-zoom src="img/ja/waterfall.jpg" width="1264" height="760" alt="アイダイアグラムとウォーターフォール、AFSK1200"><figcaption>アイダイアグラムとウォーターフォール、AFSK1200</figcaption></figure><figure><img loading="lazy" data-zoom src="img/ja/tx.jpg" width="1264" height="480" alt="送信中、ABORT TX 付き"><figcaption>送信中、ABORT TX 付き</figcaption></figure><figure><img loading="lazy" data-zoom src="img/ja/radiogram.jpg" width="986" height="692" alt="ラジオグラムの PDF レポート"><figcaption>ラジオグラムの PDF レポート</figcaption></figure><figure><img loading="lazy" data-zoom src="img/ja/los.jpg" width="1264" height="760" alt="見通しあり"><figcaption>見通しあり</figcaption></figure><figure><img loading="lazy" data-zoom src="img/ja/blocked.jpg" width="1264" height="760" alt="遮られた経路"><figcaption>遮られた経路</figcaption></figure><figure><img loading="lazy" data-zoom src="img/ja/heatmap.jpg" width="1264" height="760" alt="ヒートマップ、レリーフ、等高線"><figcaption>ヒートマップ、レリーフ、等高線</figcaption></figure><figure><img loading="lazy" data-zoom src="img/ja/terrain3d.jpg" width="1264" height="760" alt="3D 地形"><figcaption>3D 地形</figcaption></figure></div><h3>Android</h3><div class="grid phones"><figure><img loading="lazy" data-zoom src="img/android-compose.jpg" width="540" height="1204" alt="Compose"><figcaption>Compose</figcaption></figure><figure><img loading="lazy" data-zoom src="img/android-rattlegram.jpg" width="540" height="1204" alt="Monitor Rattlegram"><figcaption>Monitor Rattlegram</figcaption></figure><figure><img loading="lazy" data-zoom src="img/android-position.jpg" width="540" height="1204" alt="位置とレーダー"><figcaption>位置とレーダー</figcaption></figure></div><p class="note">サンプルデータです。Android の画面はインドネシア語表示で、最新版と異なる場合があります。地図データ © OpenStreetMap contributors。</p>
+    </section>
+
+    <section id="download" class="panel">
+      <h2><span>04</span> 配布 // ダウンロード 1.0</h2>
+      <div class="downloads"><article><h3>Android</h3><p>APK · arm64 · Android 8.1+ · 22.9 MB</p><a class="btn" href="downloads/BEACON-1.0-arm64.apk" download>Download APK</a></article><article><h3>Android universal</h3><p>APK · arm64 以外の端末向け · 62.6 MB</p><a class="btn" href="downloads/BEACON-1.0-universal.apk" download>Download APK</a></article><article><h3>Windows</h3><p>ポータブル EXE · 64 ビット · 14.5 MB</p><a class="btn" href="downloads/BEACON-1.0-win64.exe" download>Download EXE</a></article><article><h3>Linux</h3><p>tar.gz · x86-64 · 3.0 MB</p><a class="btn" href="downloads/BEACON-1.0-linux.tar.gz" download>Download Linux</a></article></div><div class="actions"><a class="btn alt" href="downloads/BEACON_Manual_v1.5_ID.pdf">Buku panduan PDF (Indonesia)</a><a class="btn alt" href="downloads/BEACON_Manual_v1.5_EN.pdf">Manual PDF (English)</a><a class="btn alt" href="downloads/BEACON_Manual_v1.5_JA.pdf">マニュアル PDF (日本語)</a><a class="btn alt" href="downloads/SHA256SUMS.txt">チェックサム</a></div><h3>SHA-256 チェックサム</h3><dl class="hashes"><div><dt>BEACON-1.0-arm64.apk</dt><dd>0eac7295ea7cb40e181cb973a5f85ce2baef634ca2295f7dca90c57ab22c3f22</dd></div><div><dt>BEACON-1.0-universal.apk</dt><dd>80336958e31b3892c091d9f8c85cec15016ca2d349d4aba987ab5b9c7fbf1f4e</dd></div><div><dt>BEACON-1.0-win64.exe</dt><dd>e56a875f9149dbedc034e38a150fdda9b328f3d9104577ad02ef07b4c75ba6fd</dd></div><div><dt>BEACON-1.0-linux.tar.gz</dt><dd>373c060b5214f11aec60f27e59c7c536a52d748e15c88b3d82118bf06277bea8</dd></div><div><dt>BEACON_Manual_v1.5_ID.pdf</dt><dd>b9d4df06b0d566f010340dbda3e042959dd7e4a1e3460a294d23093cc07a7921</dd></div><div><dt>BEACON_Manual_v1.5_EN.pdf</dt><dd>572af06b9f3d464b64dcf509a9ef46b5c78065bf4358d2b05ef4d1ea20eca5b4</dd></div><div><dt>BEACON_Manual_v1.5_JA.pdf</dt><dd>f9eb68b64e359f77786f7f8a566adf871b1ce9c1a3fc79713fe0b846da571810</dd></div></dl>
+    </section>
+
+    <section id="install" class="panel">
+      <h2><span>05</span> 手引き // インストール</h2>
+      <div class="grid two"><div><h3>Android</h3><ol><li>APK を端末にダウンロードします。</li><li>ファイルを開き、この提供元からのインストールを許可します。</li><li>マイクの使用を許可します。</li><li>コールサインを入力します。</li></ol></div><div><h3>Windows</h3><ol><li>EXE ファイルを任意のフォルダーに保存します。</li><li>実行します。インストール作業はありません。</li><li>コールサインを入力します。</li></ol><h3>Linux</h3><ol><li>展開: <b>tar xzf BEACON-1.0-linux.tar.gz</b></li><li>実行: <b>./BEACON</b></li><li>ファイル選択画面を使うには zenity か kdialog を導入してください。</li></ol></div></div>
+      <p class="note">この APK は Google Play の配布ではありません。インストール前に SHA-256 を照合してください。</p>
+      <p class="warn">無線周波数での送信には、適用される法令に基づく免許が必要です。</p>
+    </section>
+
+    <section id="licence" class="panel">
+      <h2><span>06</span> ライセンスとクレジット</h2>
+      <p>fldigi / AndFlmsg 互換モデムは GPLv3 のソフトウェアを参照しています。標高・3D 地形・ルートの各モジュール (APRSCPP 由来) は GPL-2.0-or-later です。BEACON は Dear ImGui、stb、Rattlegram、Hamlib も利用しています。地図データ © OpenStreetMap contributors。</p>
+    </section>
+
+    <section id="comms" class="panel">
+      <h2><span>07</span> 連絡先</h2>
+      <div class="actions"><a class="btn" href="https://github.com/YD1RUH" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://youtube.com/@yd1ruh" target="_blank" rel="noopener">YouTube</a><a class="btn alt" href="https://patreon.com/YD1RUH" target="_blank" rel="noopener">Patreon で支援</a></div>
+    </section>
+
+  </main>
+
+  <footer>73 DE YD1RUH · BEACON CIVILIAN EDITION 1.0 · END OF TRANSMISSION</footer>
+
+  <dialog id="lightbox"><img alt=""><form method="dialog"><button>✕ 閉じる</button></form></dialog>
+  <audio id="theme" src="media/theme.wav" loop preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>

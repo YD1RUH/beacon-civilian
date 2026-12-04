@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEACON // Emergency communication over audio, no internet</title>
+  <meta name="description" content="Send text, position, photos and files as audio tones over radio. Android, Windows and Linux.">
+  <meta name="theme-color" content="#120a02">
+  <meta property="og:title" content="BEACON // Emergency communication over audio, no internet">
+  <meta property="og:description" content="Send text, position, photos and files as audio tones over radio. Android, Windows and Linux.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23120a02'/><path d='M16 13 9 28M16 13l7 15M12 22h8' fill='none' stroke='%23ffa62b' stroke-width='2'/><path d='M9 6a10 10 0 0 0 0 13M23 6a10 10 0 0 1 0 13' fill='none' stroke='%23ffa62b' stroke-width='2'/><circle cx='16' cy='12' r='3' fill='%23fff08a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="crt" aria-hidden="true"></div>
+  <header class="hud">
+    <a class="brand" href="#top">▲ BEACON</a>
+    <nav><a href="#trailer">Trailer</a><a href="#about">Briefing</a><a href="#features">Features</a><a href="#elevation">Elevation</a><a href="#routing">Routes</a><a href="#screens">Screens</a><a href="#download">Download</a><a href="guide.en.html">Guide</a><a href="#install">Install</a><a href="#licence">Licence</a></nav>
+    <div class="audio">
+      <button type="button" id="music" aria-pressed="true" title="8-bit theme music">♫ ON</button>
+      <input type="range" id="music-vol" min="0" max="100" value="50" aria-label="Music volume">
+    </div>
+    <div class="langs"><a href="index.html" lang="id">ID</a><a href="index.en.html" lang="en" aria-current="true">EN</a><a href="index.ja.html" lang="ja">日本語</a></div>
+    <div class="clock"><span id="utc">--:--:--</span> UTC</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="tag blink">■ WHEN THE NETWORK DIES, PEOPLE ARE STILL THE NETWORK</p>
+      <h1 class="glitch" data-text="BEACON">BEACON</h1>
+      <p class="sub">BASIC EMERGENCY ACOUSTIC COMMUNICATION &amp; OFFLINE NAVIGATION</p>
+      <p class="typed"><span id="typed">N0CALL &gt; ALL: Command post safe, awaiting instructions.</span><span class="cursor">█</span></p>
+      <div class="actions"><a class="btn" href="#download">Download 1.0</a><a class="btn alt" href="#features">See features</a><a class="btn alt" href="guide.en.html">Guide</a></div>
+      <p class="scrollhint">▼ CIVILIAN EDITION · ANDROID · WINDOWS · LINUX ▼</p>
+    </section>
+
+    <section id="trailer" class="panel">
+      <h2><span>▶</span> Trailer</h2>
+      <video controls playsinline preload="none" poster="media/promo-poster.jpg" width="1604" height="720"><source src="media/promo.mp4" type="video/mp4"><a href="media/promo.mp4">Download trailer</a></video>
+    </section>
+
+    <section id="about" class="panel">
+      <h2><span>01</span> Mission Briefing</h2>
+      <p>BEACON turns text messages, files, photos and positions into audio tones. The audio is transmitted through a radio transceiver (HF, VHF, UHF), or passed by speaker and microphone at close range. Sending messages needs no internet or cell signal.</p>
+      <dl class="dossier">
+        <div><dt>Platform</dt><dd>Android 8.1+ · Windows · Linux (x86-64)</dd></div>
+        <div><dt>Modulation modes</dt><dd>47 modes: MFSK, CW, AFSK, PSK, THOR, DL, Rattlegram</dd></div>
+        <div><dt>Languages</dt><dd>Indonesia · English · 日本語</dd></div>
+        <div><dt>Edition</dt><dd>Civilian: for residents and volunteers</dd></div>
+      </dl>
+      <p class="warn">All messages are sent in the open and can be read by anyone who receives the signal. Data on the device can be read by anyone who can open the device. Do not send sensitive data.</p>
+    </section>
+
+    <section id="features" class="panel xl">
+      <h2><span>02</span> Arsenal // Features</h2>
+      <div class="cards"><article><h3>Messages &amp; chat</h3><p>Compose, Inbox, and conversations per station or with all.</p></article><article><h3>47 modes</h3><p>Including low-rate HF modes and fldigi / AndFlmsg style modes.</p></article><article><h3>Radio control</h3><p>CAT with built-in models and Hamlib. PTT by CAT, RTS, DTR or VOX.</p></article><article><h3>File transfer</h3><p>Files up to 256 KB with Reed-Solomon FEC and selective ACK.</p></article><article><h3>ARQ Radiogram</h3><p>Formal messages with an automatic PDF report at the receiver.</p></article><article><h3>Photos</h3><p>Rattlegram (small JPEG) and SSTV: Robot36, Scottie, PD.</p></article><article><h3>Position &amp; map</h3><p>Position beacon, direction radar, map, and AR Tracking (Android).</p></article><article><h3>Contour analysis</h3><p>Heatmap, relief, contours, 3D terrain and line of sight from DTED data.</p></article><article><h3>Offline route</h3><p>Routes on SHP / GeoJSON layers with GPX export.</p></article><article><h3>Waterfall</h3><p>0 to 4 kHz spectrum in Monitor RX.</p></article><article><h3>Test without a radio</h3><p>Loopback to RX, or two devices side by side.</p></article><article><h3>Emergency Zero</h3><p>Erases the app data with one action. Permanent.</p></article></div>
+    </section>
+
+    <section id="elevation" class="panel xl">
+      <h2><span>▶</span> Elevation // Terrain &amp; Line of Sight</h2>
+      <video controls playsinline preload="none" poster="media/elevation-poster.jpg" width="1604" height="720"><source src="media/elevation.mp4" type="video/mp4"><a href="media/elevation.mp4">Download elevation video</a></video>
+      <p>Check whether a hill or mountain blocks a VHF / UHF path. The calculation runs without internet from DTED data.</p>
+      <p class="warn">Results are estimates. Buildings, trees, the Fresnel zone, transmit power and attenuation are not taken into account. DTED data is not included: see the <a href="guide.en.html#dted">guide</a>.</p>
+    </section>
+
+    <section id="routing" class="panel xl">
+      <h2><span>▶</span> Routing // Offline Route</h2>
+      <video controls playsinline preload="none" poster="media/routing-poster.jpg" width="1604" height="720"><source src="media/routing.mp4" type="video/mp4"><a href="media/routing.mp4">Download route video</a></video>
+      <p>Load an SHP or GeoJSON road layer, pick up to 26 points, press <b>ENGAGE</b>, then export to GPX.</p>
+      <p class="warn">Turn restrictions, road closures, floods and field conditions are not known. Check a route before using it.</p>
+    </section>
+
+    <section id="screens" class="panel xl">
+      <h2><span>03</span> Recon Archive // Screens</h2>
+      <div class="grid two"><figure><img loading="lazy" data-zoom src="img/en/monitor.jpg" width="1264" height="760" alt="Monitor RX, MFSK16"><figcaption>Monitor RX, MFSK16</figcaption></figure><figure><img loading="lazy" data-zoom src="img/en/waterfall.jpg" width="1264" height="760" alt="Eye diagram and waterfall, AFSK1200"><figcaption>Eye diagram and waterfall, AFSK1200</figcaption></figure><figure><img loading="lazy" data-zoom src="img/en/tx.jpg" width="1264" height="480" alt="Transmitting, with ABORT TX"><figcaption>Transmitting, with ABORT TX</figcaption></figure><figure><img loading="lazy" data-zoom src="img/en/radiogram.jpg" width="986" height="692" alt="Radiogram PDF report"><figcaption>Radiogram PDF report</figcaption></figure><figure><img loading="lazy" data-zoom src="img/en/los.jpg" width="1264" height="760" alt="Clear line of sight"><figcaption>Clear line of sight</figcaption></figure><figure><img loading="lazy" data-zoom src="img/en/blocked.jpg" width="1264" height="760" alt="Blocked path"><figcaption>Blocked path</figcaption></figure><figure><img loading="lazy" data-zoom src="img/en/heatmap.jpg" width="1264" height="760" alt="Heatmap, relief and contours"><figcaption>Heatmap, relief and contours</figcaption></figure><figure><img loading="lazy" data-zoom src="img/en/terrain3d.jpg" width="1264" height="760" alt="3D terrain"><figcaption>3D terrain</figcaption></figure></div><h3>Android</h3><div class="grid phones"><figure><img loading="lazy" data-zoom src="img/android-compose.jpg" width="540" height="1204" alt="Compose"><figcaption>Compose</figcaption></figure><figure><img loading="lazy" data-zoom src="img/android-rattlegram.jpg" width="540" height="1204" alt="Monitor Rattlegram"><figcaption>Monitor Rattlegram</figcaption></figure><figure><img loading="lazy" data-zoom src="img/android-position.jpg" width="540" height="1204" alt="Position and radar"><figcaption>Position and radar</figcaption></figure></div><p class="note">Sample data. Android screenshots show the Indonesian interface and may differ from the latest version. Map data © OpenStreetMap contributors.</p>
+    </section>
+
+    <section id="download" class="panel">
+      <h2><span>04</span> Supply Drop // Download 1.0</h2>
+      <div class="downloads"><article><h3>Android</h3><p>APK · arm64 · Android 8.1+ · 22.9 MB</p><a class="btn" href="downloads/BEACON-1.0-arm64.apk" download>Download APK</a></article><article><h3>Android universal</h3><p>APK · for non-arm64 devices · 62.6 MB</p><a class="btn" href="downloads/BEACON-1.0-universal.apk" download>Download APK</a></article><article><h3>Windows</h3><p>Portable EXE · 64-bit · 14.5 MB</p><a class="btn" href="downloads/BEACON-1.0-win64.exe" download>Download EXE</a></article><article><h3>Linux</h3><p>tar.gz · x86-64 · 3.0 MB</p><a class="btn" href="downloads/BEACON-1.0-linux.tar.gz" download>Download Linux</a></article></div><div class="actions"><a class="btn alt" href="downloads/BEACON_Manual_v1.5_ID.pdf">Buku panduan PDF (Indonesia)</a><a class="btn alt" href="downloads/BEACON_Manual_v1.5_EN.pdf">Manual PDF (English)</a><a class="btn alt" href="downloads/BEACON_Manual_v1.5_JA.pdf">マニュアル PDF (日本語)</a><a class="btn alt" href="downloads/SHA256SUMS.txt">Checksums</a></div><h3>SHA-256 checksums</h3><dl class="hashes"><div><dt>BEACON-1.0-arm64.apk</dt><dd>0eac7295ea7cb40e181cb973a5f85ce2baef634ca2295f7dca90c57ab22c3f22</dd></div><div><dt>BEACON-1.0-universal.apk</dt><dd>80336958e31b3892c091d9f8c85cec15016ca2d349d4aba987ab5b9c7fbf1f4e</dd></div><div><dt>BEACON-1.0-win64.exe</dt><dd>e56a875f9149dbedc034e38a150fdda9b328f3d9104577ad02ef07b4c75ba6fd</dd></div><div><dt>BEACON-1.0-linux.tar.gz</dt><dd>373c060b5214f11aec60f27e59c7c536a52d748e15c88b3d82118bf06277bea8</dd></div><div><dt>BEACON_Manual_v1.5_ID.pdf</dt><dd>b9d4df06b0d566f010340dbda3e042959dd7e4a1e3460a294d23093cc07a7921</dd></div><div><dt>BEACON_Manual_v1.5_EN.pdf</dt><dd>572af06b9f3d464b64dcf509a9ef46b5c78065bf4358d2b05ef4d1ea20eca5b4</dd></div><div><dt>BEACON_Manual_v1.5_JA.pdf</dt><dd>f9eb68b64e359f77786f7f8a566adf871b1ce9c1a3fc79713fe0b846da571810</dd></div></dl>
+    </section>
+
+    <section id="install" class="panel">
+      <h2><span>05</span> Field Manual // Installation</h2>
+      <div class="grid two"><div><h3>Android</h3><ol><li>Download the APK to the device.</li><li>Open the file and allow installation from this source.</li><li>Allow microphone access.</li><li>Enter your callsign.</li></ol></div><div><h3>Windows</h3><ol><li>Save the EXE file to a folder of your choice.</li><li>Run it. There is no installation step.</li><li>Enter your callsign.</li></ol><h3>Linux</h3><ol><li>Extract: <b>tar xzf BEACON-1.0-linux.tar.gz</b></li><li>Run: <b>./BEACON</b></li><li>Install zenity or kdialog so file dialogs work.</li></ol></div></div>
+      <p class="note">This APK is not from Google Play. Compare the SHA-256 before installing.</p>
+      <p class="warn">Transmitting on radio frequencies requires a licence under the applicable regulations.</p>
+    </section>
+
+    <section id="licence" class="panel">
+      <h2><span>06</span> Licence &amp; Credits</h2>
+      <p>The fldigi / AndFlmsg compatible modems draw on GPLv3 software. The elevation, 3D terrain and route modules (from APRSCPP) are GPL-2.0-or-later. BEACON also uses Dear ImGui, stb, Rattlegram and Hamlib. Map data © OpenStreetMap contributors.</p>
+    </section>
+
+    <section id="comms" class="panel">
+      <h2><span>07</span> Comms Channels</h2>
+      <div class="actions"><a class="btn" href="https://github.com/YD1RUH" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://youtube.com/@yd1ruh" target="_blank" rel="noopener">YouTube</a><a class="btn alt" href="https://patreon.com/YD1RUH" target="_blank" rel="noopener">Support on Patreon</a></div>
+    </section>
+
+  </main>
+
+  <footer>73 DE YD1RUH · BEACON CIVILIAN EDITION 1.0 · END OF TRANSMISSION</footer>
+
+  <dialog id="lightbox"><img alt=""><form method="dialog"><button>✕ CLOSE</button></form></dialog>
+  <audio id="theme" src="media/theme.wav" loop preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>

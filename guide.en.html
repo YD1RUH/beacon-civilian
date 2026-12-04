@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEACON // Quick guide</title>
+  <meta name="description" content="BEACON quick guide: getting started, radio, modes, files, DTED, routes and troubleshooting.">
+  <meta name="theme-color" content="#120a02">
+  <meta property="og:title" content="BEACON // Quick guide">
+  <meta property="og:description" content="BEACON quick guide: getting started, radio, modes, files, DTED, routes and troubleshooting.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23120a02'/><path d='M16 13 9 28M16 13l7 15M12 22h8' fill='none' stroke='%23ffa62b' stroke-width='2'/><path d='M9 6a10 10 0 0 0 0 13M23 6a10 10 0 0 1 0 13' fill='none' stroke='%23ffa62b' stroke-width='2'/><circle cx='16' cy='12' r='3' fill='%23fff08a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt" aria-hidden="true"></div>
+  <header class="hud">
+    <a class="brand" href="index.en.html">▲ BEACON</a>
+    <nav><a href="index.en.html">Home</a><a href="#start">Start</a><a href="#radio">Radio</a><a href="#modes">Modes</a><a href="#files">Files</a><a href="#dted">DTED</a><a href="#route">Routes</a><a href="#trouble">Troubleshooting</a></nav>
+    <div class="langs"><a href="guide.html" lang="id">ID</a><a href="guide.en.html" lang="en" aria-current="true">EN</a><a href="guide.ja.html" lang="ja">日本語</a></div>
+    <div class="clock"><span id="utc">--:--:--</span> UTC</div>
+  </header>
+
+  <main id="top">
+    <section id="start" class="panel">
+      <h2><span>01</span> Start</h2>
+<ol><li>Open <b>Setting &gt; Station / Callsign</b>, enter the callsign (at least 3 characters), press <b>Save</b>.</li><li>Set the same <b>Modes</b> on sender and receiver.</li><li>On the receiver, open <b>Menu &gt; Monitor RX</b> and press <b>Start RX</b>.</li><li>On the sender, open <b>Menu &gt; Compose</b>, fill in <b>To</b> (callsign or ALL), write the message, press <b>Send</b>.</li></ol><p class="note">To test with one device: tick <b>Loopback to RX</b> in Compose.</p><div class="actions"><a class="btn alt" href="downloads/BEACON_Manual_v1.5_EN.pdf">Full manual (PDF)</a></div>
+    </section>
+
+    <section id="radio" class="panel">
+      <h2><span>02</span> Radio connection</h2>
+<ol><li>Connect the device audio output to the radio MIC or DATA IN.</li><li>Connect the radio SPEAKER or DATA OUT to the device audio input.</li><li>Set the volume so the audio does not clip.</li><li>Choose PTT: CAT (<b>Setting &gt; Radio (CAT)</b>), VOX (set <b>VOX tone</b>), or manual.</li></ol><p class="warn"><b>PTT uji (test PTT)</b> really puts the radio on the air and is not released automatically. Connect a dummy load or antenna, and make sure you may use the frequency.</p>
+    </section>
+
+    <section id="modes" class="panel">
+      <h2><span>03</span> Choosing a mode</h2>
+<div class="table"><table><tr><th>Conditions</th><th>Example modes</th></tr><tr><td>Close range, clean signal</td><td>8PSK, QPSK250, AFSK1200, Rattlegram, DL1200 / DL1800, THOR100</td></tr><tr><td>VHF / UHF, or reasonably strong HF</td><td>BPSK125 / 250, MFSK32 / 64, FMFSK32, DL600, THOR22 / 50x1</td></tr><tr><td>Weak HF, fading, high noise</td><td>BPSK16, PSK31R / 63R, MFSK8 / 16, FMFSK8 / 16, DL300, THOR Micro to 16</td></tr></table></div><p class="warn">The DL modem and fldigi compatible modes have not been tested over a real radio channel. Test your chosen mode before relying on it.</p>
+    </section>
+
+    <section id="files" class="panel">
+      <h2><span>04</span> Files &amp; radiogram</h2>
+<ol><li>Receiver: set the same mode, then <b>Start RX</b>.</li><li>Sender: <b>Menu &gt; Files</b>, choose the file, destination, mode, block and FEC parity.</li><li>Turn RX on at the sender so the ACK can be heard.</li><li>Press <b>SEND FILE</b>.</li></ol><p>Destination <b>ALL</b> = broadcast without ACK. For formal messages use <b>Menu &gt; ARQ Radiogram</b>; the PDF is created automatically at the receiver. CW mode cannot be used for file transfer.</p>
+    </section>
+
+    <section id="dted" class="panel">
+      <h2><span>05</span> DTED and contour analysis</h2>
+<p>Sample data: <a href="https://github.com/airsoftnorge/DTED0-World/archive/refs/heads/main.zip">DTED0-World</a> (keep it zipped).</p><ol><li>Open <b>Menu &gt; Contour Analysis</b>, press <b>Choose DTED data...</b></li><li>Click or tap point A, then point B.</li><li>Open <b>Antenna height &amp; data</b>, enter ground height plus antenna height (m ASL).</li><li>Press <b>Show</b>.</li></ol><p class="warn">If the height is left at DTED, the antenna is taken to be at ground level, so the path is almost always blocked.</p>
+    </section>
+
+    <section id="route" class="panel">
+      <h2><span>06</span> Offline route</h2>
+<ol><li>Open <b>Menu &gt; Offline Route</b>.</li><li>Press <b>Add SHP / GeoJSON layer...</b> (on Android select .shp, .dbf and .prj together).</li><li>Click points A, B and any waypoints.</li><li>Choose <b>Vehicle</b> or <b>Free</b>, press <b>ENGAGE</b>.</li><li>Press <b>Export GPX</b> if needed.</li></ol>
+    </section>
+
+    <section id="trouble" class="panel">
+      <h2><span>07</span> Troubleshooting</h2>
+<div class="table"><table><tr><th>Symptom</th><th>Action</th></tr><tr><td>Start of message lost</td><td>Raise the VOX tone, or use CAT PTT and raise Lead.</td></tr><tr><td>Many CRC err</td><td>Adjust volume and mic AGC; try a slower mode.</td></tr><tr><td>Message in the log but not in the Inbox</td><td>Check callsign and filter. Chat messages are in Chat.</td></tr><tr><td>Radio does not answer</td><td>Match CAT RATE, check cable and port, reconnect.</td></tr><tr><td>SEND PHOTO button disabled</td><td>Enter the station location in Position, or wait for GPS.</td></tr><tr><td>Empty map</td><td>Download the offline map while you still have internet.</td></tr></table></div>
+    </section>
+
+  </main>
+
+  <footer>73 DE YD1RUH · BEACON CIVILIAN EDITION 1.0 · END OF TRANSMISSION</footer>
+  <script>
+    const tick = () => { document.getElementById('utc').textContent = new Date().toISOString().slice(11, 19); };
+    tick(); setInterval(tick, 1000);
+  </script>
+</body>
+</html>

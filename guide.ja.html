@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEACON // クイックガイド</title>
+  <meta name="description" content="BEACON クイックガイド: 開始、無線機、モード、ファイル、DTED、ルート、トラブル対応。">
+  <meta name="theme-color" content="#120a02">
+  <meta property="og:title" content="BEACON // クイックガイド">
+  <meta property="og:description" content="BEACON クイックガイド: 開始、無線機、モード、ファイル、DTED、ルート、トラブル対応。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23120a02'/><path d='M16 13 9 28M16 13l7 15M12 22h8' fill='none' stroke='%23ffa62b' stroke-width='2'/><path d='M9 6a10 10 0 0 0 0 13M23 6a10 10 0 0 1 0 13' fill='none' stroke='%23ffa62b' stroke-width='2'/><circle cx='16' cy='12' r='3' fill='%23fff08a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt" aria-hidden="true"></div>
+  <header class="hud">
+    <a class="brand" href="index.ja.html">▲ BEACON</a>
+    <nav><a href="index.ja.html">ホーム</a><a href="#start">はじめに</a><a href="#radio">無線機</a><a href="#modes">モード</a><a href="#files">ファイル</a><a href="#dted">DTED</a><a href="#route">ルート</a><a href="#trouble">トラブル</a></nav>
+    <div class="langs"><a href="guide.html" lang="id">ID</a><a href="guide.en.html" lang="en">EN</a><a href="guide.ja.html" lang="ja" aria-current="true">日本語</a></div>
+    <div class="clock"><span id="utc">--:--:--</span> UTC</div>
+  </header>
+
+  <main id="top">
+    <section id="start" class="panel">
+      <h2><span>01</span> はじめに</h2>
+<ol><li>開く: <b>設定 &gt; 局 / コールサイン</b>。コールサイン (3 文字以上) を入力し、押す: <b>保存</b>.</li><li>同じにする: <b>モード</b> (送信側と受信側)。</li><li>受信側で開く: <b>メニュー &gt; RX モニター</b> 次に押す: <b>RX 開始</b>.</li><li>送信側で開く: <b>メニュー &gt; 作成</b>。入力: <b>To</b> (コールサインか ALL)。本文を書いて押す: <b>送信</b>.</li></ol><p class="note">1 台でテストする場合: <b>RX へループバック</b> を作成画面で有効にします。</p><div class="actions"><a class="btn alt" href="downloads/BEACON_Manual_v1.5_JA.pdf">詳しいマニュアル (PDF)</a></div>
+    </section>
+
+    <section id="radio" class="panel">
+      <h2><span>02</span> 無線機の接続</h2>
+<ol><li>端末の音声出力を無線機の MIC か DATA IN に接続します。</li><li>無線機の SPEAKER か DATA OUT を端末の音声入力に接続します。</li><li>音声がクリップしない音量にします。</li><li>PTT を選びます: CAT (<b>設定 &gt; Radio (CAT)</b>), VOX (設定: <b>VOX トーン</b>)、または手動。</li></ol><p class="warn"><b>PTT uji (PTT テスト)</b> は無線機を実際に送信状態にし、自動では解除されません。ダミーロードかアンテナを接続し、その周波数を使用できることを確認してください。</p>
+    </section>
+
+    <section id="modes" class="panel">
+      <h2><span>03</span> モードの選び方</h2>
+<div class="table"><table><tr><th>状況</th><th>モードの例</th></tr><tr><td>近距離、信号良好</td><td>8PSK, QPSK250, AFSK1200, Rattlegram, DL1200 / DL1800, THOR100</td></tr><tr><td>VHF / UHF、または強めの HF</td><td>BPSK125 / 250, MFSK32 / 64, FMFSK32, DL600, THOR22 / 50x1</td></tr><tr><td>弱い HF、フェージング、雑音が多い</td><td>BPSK16、PSK31R / 63R、MFSK8 / 16、FMFSK8 / 16、DL300、THOR Micro～16</td></tr></table></div><p class="warn">DL モデムと fldigi 互換モードは実際の無線回線で未検証です。頼る前に使うモードを試験してください。</p>
+    </section>
+
+    <section id="files" class="panel">
+      <h2><span>04</span> ファイルとラジオグラム</h2>
+<ol><li>受信側: モードを合わせて押す: <b>RX 開始</b>.</li><li>送信側: <b>メニュー &gt; ファイル</b>。ファイル、宛先、モード、ブロック、FEC パリティを選びます。</li><li>ACK を受けるため送信側も RX を有効にします。</li><li>押す: <b>ファイル送信</b>.</li></ol><p>宛先 <b>ALL</b> = ACK なしの同報。定型メッセージは <b>メニュー &gt; ARQ ラジオグラム</b>を使います。受信側で PDF が自動作成されます。CW モードはファイル転送に使えません。</p>
+    </section>
+
+    <section id="dted" class="panel">
+      <h2><span>05</span> DTED と等高線解析</h2>
+<p>サンプルデータ: <a href="https://github.com/airsoftnorge/DTED0-World/archive/refs/heads/main.zip">DTED0-World</a> (zip のまま使います)。</p><ol><li>開く: <b>メニュー &gt; 等高線解析</b>。押す: <b>DTED データを選択...</b></li><li>地点 A、次に地点 B をクリックまたはタップします。</li><li>開く: <b>アンテナ高とデータ</b>。地面の標高にアンテナの高さを足した値 (海抜 m) を入力します。</li><li>押す: <b>表示</b>.</li></ol><p class="warn">高さを DTED のままにするとアンテナは地表にあるとみなされ、ほぼ常に遮られた判定になります。</p>
+    </section>
+
+    <section id="route" class="panel">
+      <h2><span>06</span> オフラインルート</h2>
+<ol><li>開く: <b>メニュー &gt; オフラインルート</b>.</li><li>押す: <b>SHP / GeoJSON レイヤーを追加...</b> (Android では .shp・.dbf・.prj を同時に選択)。</li><li>地点 A、B、経由地をクリックします。</li><li>選ぶ: <b>車両</b> または <b>自由</b>。押す: <b>ENGAGE</b>.</li><li>押す: <b>Export GPX</b> (必要な場合)。</li></ol>
+    </section>
+
+    <section id="trouble" class="panel">
+      <h2><span>07</span> トラブル対応</h2>
+<div class="table"><table><tr><th>症状</th><th>対処</th></tr><tr><td>メッセージの先頭が欠ける</td><td>VOX トーンを長くするか、CAT PTT を使い Lead を増やします。</td></tr><tr><td>CRC err が多い</td><td>音量とマイク AGC を調整し、遅いモードを試します。</td></tr><tr><td>ログにはあるが受信箱に入らない</td><td>コールサインとフィルターを確認します。チャットはチャット画面にあります。</td></tr><tr><td>無線機が応答しない</td><td>CAT RATE を合わせ、ケーブルとポートを確認して再接続します。</td></tr><tr><td>写真送信ボタンが押せない</td><td>位置画面で局の位置を入力するか、GPS を待ちます。</td></tr><tr><td>地図が空白</td><td>インターネットがあるうちにオフライン地図をダウンロードします。</td></tr></table></div>
+    </section>
+
+  </main>
+
+  <footer>73 DE YD1RUH · BEACON CIVILIAN EDITION 1.0 · END OF TRANSMISSION</footer>
+  <script>
+    const tick = () => { document.getElementById('utc').textContent = new Date().toISOString().slice(11, 19); };
+    tick(); setInterval(tick, 1000);
+  </script>
+</body>
+</html>

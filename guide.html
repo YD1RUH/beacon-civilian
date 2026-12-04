@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEACON // Panduan singkat</title>
+  <meta name="description" content="Panduan singkat BEACON: mulai, radio, mode, berkas, DTED, rute, dan pemecahan masalah.">
+  <meta name="theme-color" content="#120a02">
+  <meta property="og:title" content="BEACON // Panduan singkat">
+  <meta property="og:description" content="Panduan singkat BEACON: mulai, radio, mode, berkas, DTED, rute, dan pemecahan masalah.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23120a02'/><path d='M16 13 9 28M16 13l7 15M12 22h8' fill='none' stroke='%23ffa62b' stroke-width='2'/><path d='M9 6a10 10 0 0 0 0 13M23 6a10 10 0 0 1 0 13' fill='none' stroke='%23ffa62b' stroke-width='2'/><circle cx='16' cy='12' r='3' fill='%23fff08a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt" aria-hidden="true"></div>
+  <header class="hud">
+    <a class="brand" href="index.html">▲ BEACON</a>
+    <nav><a href="index.html">Home</a><a href="#start">Mulai</a><a href="#radio">Radio</a><a href="#modes">Mode</a><a href="#files">Berkas</a><a href="#dted">DTED</a><a href="#route">Rute</a><a href="#trouble">Masalah</a></nav>
+    <div class="langs"><a href="guide.html" lang="id" aria-current="true">ID</a><a href="guide.en.html" lang="en">EN</a><a href="guide.ja.html" lang="ja">日本語</a></div>
+    <div class="clock"><span id="utc">--:--:--</span> UTC</div>
+  </header>
+
+  <main id="top">
+    <section id="start" class="panel">
+      <h2><span>01</span> Mulai</h2>
+<ol><li>Buka <b>Setting &gt; Stasiun / Callsign</b>, isi callsign (minimal 3 karakter), tekan <b>Simpan</b>.</li><li>Samakan <b>Mode</b> di pengirim dan penerima.</li><li>Di penerima, buka <b>Menu &gt; Monitor RX</b> dan tekan <b>Start RX</b>.</li><li>Di pengirim, buka <b>Menu &gt; Compose</b>, isi <b>To</b> (callsign atau ALL), tulis pesan, tekan <b>Send</b>.</li></ol><p class="note">Uji dengan satu perangkat: centang <b>Loopback ke RX</b> di Compose.</p><div class="actions"><a class="btn alt" href="downloads/BEACON_Manual_v1.5_ID.pdf">Buku panduan lengkap (PDF)</a></div>
+    </section>
+
+    <section id="radio" class="panel">
+      <h2><span>02</span> Koneksi radio</h2>
+<ol><li>Hubungkan keluaran audio perangkat ke MIC atau DATA IN radio.</li><li>Hubungkan SPEAKER atau DATA OUT radio ke masukan audio perangkat.</li><li>Atur volume agar audio tidak clip.</li><li>Pilih PTT: CAT (<b>Setting &gt; Radio (CAT)</b>), VOX (atur <b>Tone VOX</b>), atau manual.</li></ol><p class="warn"><b>PTT uji</b> membuat radio benar-benar memancar dan tidak dilepas otomatis. Pasang dummy load atau antena, dan pastikan frekuensi boleh Anda pakai.</p>
+    </section>
+
+    <section id="modes" class="panel">
+      <h2><span>03</span> Memilih mode</h2>
+<div class="table"><table><tr><th>Kondisi</th><th>Contoh mode</th></tr><tr><td>Jarak dekat, sinyal bersih</td><td>8PSK, QPSK250, AFSK1200, Rattlegram, DL1200 / DL1800, THOR100</td></tr><tr><td>VHF / UHF, atau HF cukup kuat</td><td>BPSK125 / 250, MFSK32 / 64, FMFSK32, DL600, THOR22 / 50x1</td></tr><tr><td>HF lemah, fading, derau tinggi</td><td>BPSK16, PSK31R / 63R, MFSK8 / 16, FMFSK8 / 16, DL300, THOR Micro sampai 16</td></tr></table></div><p class="warn">Modem DL dan mode kompatibel fldigi belum diuji lewat kanal radio sungguhan. Uji mode pilihan Anda sebelum mengandalkannya.</p>
+    </section>
+
+    <section id="files" class="panel">
+      <h2><span>04</span> Berkas &amp; radiogram</h2>
+<ol><li>Penerima: samakan mode, lalu <b>Start RX</b>.</li><li>Pengirim: <b>Menu &gt; Berkas</b>, pilih berkas, tujuan, mode, blok, dan FEC parity.</li><li>Nyalakan RX di pengirim agar ACK terdengar.</li><li>Tekan <b>KIRIM BERKAS</b>.</li></ol><p>Tujuan <b>ALL</b> = broadcast tanpa ACK. Untuk pesan formal pakai <b>Menu &gt; ARQ Radiogram</b>; PDF dibuat otomatis di penerima. Mode CW tidak dapat dipakai untuk transfer berkas.</p>
+    </section>
+
+    <section id="dted" class="panel">
+      <h2><span>05</span> DTED dan analisis kontur</h2>
+<p>Contoh data: <a href="https://github.com/airsoftnorge/DTED0-World/archive/refs/heads/main.zip">DTED0-World</a> (biarkan tetap zip).</p><ol><li>Buka <b>Menu &gt; Analisis Kontur</b>, tekan <b>Pilih data DTED...</b></li><li>Klik atau ketuk titik A, lalu titik B.</li><li>Buka <b>Tinggi antena &amp; data</b>, isi tinggi tanah ditambah tinggi antena (m dpl).</li><li>Tekan <b>Tampilkan</b>.</li></ol><p class="warn">Bila tinggi dibiarkan DTED, antena dianggap di permukaan tanah sehingga jalur hampir selalu tertutup.</p>
+    </section>
+
+    <section id="route" class="panel">
+      <h2><span>06</span> Rute offline</h2>
+<ol><li>Buka <b>Menu &gt; Rute Offline</b>.</li><li>Tekan <b>Tambah layer SHP / GeoJSON...</b> (di Android pilih .shp, .dbf, dan .prj sekaligus).</li><li>Klik titik A, B, dan titik singgah.</li><li>Pilih <b>Kendaraan</b> atau <b>Bebas</b>, tekan <b>ENGAGE</b>.</li><li>Tekan <b>Export GPX</b> bila perlu.</li></ol>
+    </section>
+
+    <section id="trouble" class="panel">
+      <h2><span>07</span> Pemecahan masalah</h2>
+<div class="table"><table><tr><th>Gejala</th><th>Tindakan</th></tr><tr><td>Awal pesan hilang</td><td>Naikkan Tone VOX, atau pakai PTT CAT dan naikkan Lead.</td></tr><tr><td>Banyak CRC err</td><td>Atur volume dan AGC mic; coba mode lebih lambat.</td></tr><tr><td>Pesan ada di log, tidak masuk Inbox</td><td>Periksa callsign dan filter. Pesan chat ada di Chatting.</td></tr><tr><td>Radio tidak menjawab</td><td>Samakan CAT RATE, periksa kabel dan port, sambung ulang.</td></tr><tr><td>Tombol KIRIM FOTO tidak aktif</td><td>Isi lokasi stasiun di Position, atau tunggu GPS.</td></tr><tr><td>Peta kosong</td><td>Unduh peta offline saat internet masih ada.</td></tr></table></div>
+    </section>
+
+  </main>
+
+  <footer>73 DE YD1RUH · BEACON CIVILIAN EDITION 1.0 · END OF TRANSMISSION</footer>
+  <script>
+    const tick = () => { document.getElementById('utc').textContent = new Date().toISOString().slice(11, 19); };
+    tick(); setInterval(tick, 1000);
+  </script>
+</body>
+</html>
